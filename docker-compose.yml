@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    restart: always
+    env_file: .env            # OPENAI_API_KEY, APP_PASSWORD, S3_BUCKET, AWS_DEFAULT_REGION
+    volumes:
+      - /data:/data           # server's permanent disk: holds chroma_db
+    ports:
+      - "127.0.0.1:8501:8501" # only reachable from the server itself (Caddy sits in front)
+
+  caddy:
+    image: caddy:2
+    restart: always
+    environment:
+      - DOMAIN=${DOMAIN:?set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # keeps the HTTPS certificate across restarts
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
