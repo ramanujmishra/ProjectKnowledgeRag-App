@@ -6,7 +6,7 @@ import streamlit as st
 import rag
 
 st.set_page_config(page_title="Project Knowledge Assistant", page_icon="📚")
-st.title("📚 Project Knowledge Q&A")
+st.title("📚 Project Knowledge Assistant")
 
 
 def password_ok() -> bool:
