@@ -5,7 +5,7 @@ import streamlit as st
 
 import rag
 
-st.set_page_config(page_title="Project Knowledge Q&A", page_icon="📚")
+st.set_page_config(page_title="Project Knowledge Assistant", page_icon="📚")
 st.title("📚 Project Knowledge Q&A")
 
 
